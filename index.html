@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      integrity="sha384-tViUnnbYAV00FLIhhi3v/dWt3Jxw4gZQcNoSCxCIFNJVCx7/D55/wXsrNIRANwdD"
+      crossorigin="anonymous"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Itungan Bayar</title>
+    <style>
+      :root {
+        --primary: #2f80ed;
+        --primary-dark: #1b4f9d;
+        --accent: #f2c94c;
+        --surface: #f7f9fc;
+        --text: #1f2933;
+        --muted: #6b7280;
+        --border: #d8dee9;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--surface);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 0 16px 48px;
+      }
+
+      header {
+        max-width: 1100px;
+        margin: 32px auto 24px;
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0 0 12px;
+        font-size: 2.2rem;
+        color: var(--primary-dark);
+      }
+
+      header p {
+        margin: 0 auto;
+        max-width: 720px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 960px) {
+        main {
+          grid-template-columns: 3fr 2fr;
+        }
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        padding: 24px;
+        border: 1px solid var(--border);
+      }
+
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: 1.2rem;
+        color: var(--primary-dark);
+      }
+
+      label span {
+        display: inline-block;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+
+      input[type="number"],
+      input[type="text"] {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font-size: 0.95rem;
+        transition: border 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input[type="number"]:focus,
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.2);
+      }
+
+      .stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      button:active {
+        transform: scale(0.97);
+      }
+
+      .primary-btn {
+        background: var(--primary);
+        color: #fff;
+        padding: 10px 16px;
+        box-shadow: 0 6px 14px rgba(47, 128, 237, 0.28);
+      }
+
+      .ghost-btn {
+        background: transparent;
+        color: var(--primary);
+        padding: 8px 12px;
+      }
+
+      .danger-btn {
+        background: #ef4444;
+        color: #fff;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      .person-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+        background: linear-gradient(180deg, rgba(47, 128, 237, 0.04) 0%, rgba(242, 201, 76, 0.08) 100%);
+      }
+
+      .person-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .person-title {
+        font-weight: 700;
+        color: var(--primary-dark);
+        margin: 0;
+      }
+
+      .items {
+        display: grid;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .item-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .item-row button {
+        justify-self: end;
+      }
+
+      .summary {
+        border-top: 1px solid var(--border);
+        padding-top: 16px;
+        margin-top: 16px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .summary-line {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.95rem;
+      }
+
+      .summary-line span:last-child {
+        font-weight: 600;
+      }
+
+      .highlight {
+        background: rgba(47, 128, 237, 0.08);
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-top: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+        font-size: 0.92rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      th {
+        background: rgba(47, 128, 237, 0.08);
+        color: var(--primary-dark);
+        font-size: 0.9rem;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .muted {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .warning {
+        color: #b45309;
+        font-size: 0.9rem;
+        margin-top: 12px;
+      }
+
+      #calculator-toggle {
+        position: fixed;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 12px 24px rgba(47, 128, 237, 0.35);
+        z-index: 1100;
+      }
+
+      #calculator-toggle:hover {
+        background: var(--primary-dark);
+      }
+
+      #calculator-toggle:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(47, 128, 237, 0.25);
+      }
+
+      #calculator-toggle svg {
+        width: 24px;
+        height: 24px;
+        fill: currentColor;
+      }
+
+      .calculator-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        z-index: 1200;
+      }
+
+      .calculator-backdrop.active {
+        display: flex;
+      }
+
+      .calculator-dialog {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+        padding: 24px;
+        width: 320px;
+        max-width: 100%;
+        display: grid;
+        gap: 16px;
+      }
+
+      .calculator-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .calculator-header h2 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: var(--primary-dark);
+      }
+
+      .calculator-close {
+        background: transparent;
+        color: var(--muted);
+        border: none;
+        font-size: 1.4rem;
+        line-height: 1;
+        padding: 4px;
+        cursor: pointer;
+      }
+
+      .calculator-close:hover {
+        color: var(--primary);
+      }
+
+      .calculator-display {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 16px;
+        text-align: right;
+        font-size: 1.8rem;
+        font-weight: 600;
+        min-height: 64px;
+        display: grid;
+        gap: 4px;
+      }
+
+      .calculator-display span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .calculator-secondary {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .calculator-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .calculator-grid button {
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--text);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+
+      .calculator-grid button:hover {
+        background: rgba(47, 128, 237, 0.12);
+      }
+
+      .calculator-grid button:active {
+        transform: scale(0.97);
+      }
+
+      .calculator-grid button.operator {
+        background: rgba(47, 128, 237, 0.08);
+        color: var(--primary-dark);
+      }
+
+      .calculator-grid button.equal {
+        background: var(--primary);
+        color: #fff;
+        grid-column: span 2;
+      }
+
+      @media (max-width: 768px) {
+        #calculator-toggle {
+          top: auto;
+          bottom: 24px;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Itungan Bayar</h1>
+      <p>
+        Catat setiap pesanan, hitung diskon secara proporsional, dan bagi ongkir secara adil. Cocok buat kamu yang sering jadi koordinator order makanan kantor.
+      </p>
+    </header>
+
+    <main>
+      <section class="card stack">
+        <div class="stack">
+          <label>
+            <span>Total Harga Dibayar (Total pembayaran)</span>
+            <input id="total-paid" type="number" min="0" step="100" placeholder="contoh: 120000" />
+          </label>
+          <label>
+            <span>Jumlah dari ongkir, layanan dan sebagainya</span>
+            <input id="shipping" type="number" min="0" step="100" placeholder="contoh: 15000" />
+          </label>
+        </div>
+
+        <div>
+          <div class="section-title">
+            <h2>Daftar Pemesan</h2>
+            <button id="add-person" class="primary-btn" type="button">+ Tambah Pemesan</button>
+          </div>
+          <p class="muted">Tambahkan minimal dua pemesan. Isi nama serta item yang mereka pesan.</p>
+          <div id="people-container"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>Hasil Perhitungan</h2>
+        </div>
+        <div id="summary" class="summary"></div>
+        <div id="results"></div>
+        <div id="alerts"></div>
+      </section>
+    </main>
+
+    <button id="calculator-toggle" type="button" aria-label="Buka kalkulator">
+      <!-- <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+      <rect x="3" y="2" width="18" height="20" rx="3" ry="3"></rect>
+      <rect x="7" y="6" width="10" height="2"></rect>
+      <rect x="7" y="11" width="3" height="3"></rect>
+      <rect x="11" y="11" width="3" height="3"></rect>
+      <rect x="15" y="11" width="3" height="3"></rect>
+      <rect x="7" y="15" width="3" height="3"></rect>
+      <rect x="11" y="15" width="3" height="3"></rect>
+      <rect x="15" y="15" width="3" height="3"></rect>
+    </svg> -->
+
+      <h1><i class="bi bi-calculator-fill"></i></h1>
+    </button>
+
+    <div id="calculator-backdrop" class="calculator-backdrop" aria-hidden="true" role="presentation">
+      <div class="calculator-dialog" role="dialog" aria-modal="true" aria-labelledby="calculator-title">
+        <div class="calculator-header">
+          <h2 id="calculator-title">Kalkulator</h2>
+          <button type="button" class="calculator-close" id="calculator-close" aria-label="Tutup kalkulator">x</button>
+        </div>
+        <div class="calculator-display">
+          <span class="calculator-secondary" id="calculator-secondary"></span>
+          <span id="calculator-display">0</span>
+        </div>
+        <div class="calculator-grid" id="calculator-buttons">
+          <button type="button" data-action="clear">AC</button>
+          <button type="button" data-action="sign">+/-</button>
+          <button type="button" data-action="percent">%</button>
+          <button type="button" data-action="backspace">DEL</button>
+          <button type="button" class="operator" data-action="operator" data-value="/">/</button>
+          <button type="button" data-action="number" data-value="7">7</button>
+          <button type="button" data-action="number" data-value="8">8</button>
+          <button type="button" data-action="number" data-value="9">9</button>
+          <button type="button" class="operator" data-action="operator" data-value="*">x</button>
+          <button type="button" data-action="number" data-value="4">4</button>
+          <button type="button" data-action="number" data-value="5">5</button>
+          <button type="button" data-action="number" data-value="6">6</button>
+          <button type="button" class="operator" data-action="operator" data-value="-">-</button>
+          <button type="button" data-action="number" data-value="1">1</button>
+          <button type="button" data-action="number" data-value="2">2</button>
+          <button type="button" data-action="number" data-value="3">3</button>
+          <button type="button" class="operator" data-action="operator" data-value="+">+</button>
+          <button type="button" data-action="number" data-value="0" style="grid-column: span 2">0</button>
+          <button type="button" data-action="decimal">.</button>
+          <button type="button" class="equal" data-action="equal">=</button>
+        </div>
+      </div>
+    </div>
+
+    <template id="person-template">
+      <div class="person-card">
+        <div class="person-header">
+          <p class="person-title">Pemesan <span></span></p>
+          <button class="danger-btn delete-person" type="button">Hapus</button>
+        </div>
+        <label>
+          <span>Nama Pemesan</span>
+          <input class="person-name" type="text" placeholder="contoh: Andi" />
+        </label>
+        <div class="items"></div>
+        <button class="ghost-btn add-item" type="button">+ Tambah Item</button>
+      </div>
+    </template>
+
+    <template id="item-template">
+      <div class="item-row">
+        <input class="item-name" type="text" placeholder="Nama item" />
+        <input class="item-price" type="number" min="0" step="100" placeholder="Harga" />
+        <button class="danger-btn remove-item" type="button">Hapus</button>
+      </div>
+    </template>
+
+    <script>
+      const formatter = new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+      });
+
+      const totalPaidInput = document.getElementById("total-paid");
+      const shippingInput = document.getElementById("shipping");
+      const peopleContainer = document.getElementById("people-container");
+      const addPersonBtn = document.getElementById("add-person");
+      const summaryEl = document.getElementById("summary");
+      const resultsEl = document.getElementById("results");
+      const alertsEl = document.getElementById("alerts");
+
+      const calculatorToggle = document.getElementById("calculator-toggle");
+      const calculatorBackdrop = document.getElementById("calculator-backdrop");
+      const calculatorCloseBtn = document.getElementById("calculator-close");
+      const calculatorButtons = document.getElementById("calculator-buttons");
+      const calculatorDisplay = document.getElementById("calculator-display");
+      const calculatorSecondary = document.getElementById("calculator-secondary");
+
+      const MIN_PEOPLE = 2;
+
+      const calculatorState = {
+        displayValue: "0",
+        storedValue: null,
+        operator: null,
+        waitingForSecondValue: false,
+        lastFocused: null,
+      };
+
+      function parseMoney(value) {
+        if (!value) {
+          return 0;
+        }
+        const numeric = Number(value);
+        return Number.isFinite(numeric) ? numeric : 0;
+      }
+
+      function addPerson(initialName = "") {
+        const template = document.getElementById("person-template");
+        const clone = template.content.firstElementChild.cloneNode(true);
+        const personIndex = peopleContainer.children.length + 1;
+        clone.dataset.index = personIndex;
+        clone.querySelector(".person-title span").textContent = personIndex;
+
+        const nameInput = clone.querySelector(".person-name");
+        nameInput.value = initialName || `Pemesan ${personIndex}`;
+        nameInput.addEventListener("input", calculate);
+
+        const deleteBtn = clone.querySelector(".delete-person");
+        deleteBtn.addEventListener("click", () => removePerson(clone));
+
+        const addItemBtn = clone.querySelector(".add-item");
+        addItemBtn.addEventListener("click", () => {
+          addItem(clone);
+          calculate();
+        });
+
+        peopleContainer.appendChild(clone);
+        addItem(clone);
+        updatePersonLabels();
+        calculate();
+      }
+
+      function addItem(personCard) {
+        const template = document.getElementById("item-template");
+        const itemRow = template.content.firstElementChild.cloneNode(true);
+        const nameInput = itemRow.querySelector(".item-name");
+        const priceInput = itemRow.querySelector(".item-price");
+        const removeBtn = itemRow.querySelector(".remove-item");
+
+        nameInput.addEventListener("input", calculate);
+        priceInput.addEventListener("input", calculate);
+
+        removeBtn.addEventListener("click", () => {
+          itemRow.remove();
+          calculate();
+        });
+
+        personCard.querySelector(".items").appendChild(itemRow);
+      }
+
+      function removePerson(personCard) {
+        if (peopleContainer.children.length <= MIN_PEOPLE) {
+          showAlert("Minimal harus ada dua pemesan.");
+          return;
+        }
+        personCard.remove();
+        updatePersonLabels();
+        calculate();
+      }
+
+      function updatePersonLabels() {
+        Array.from(peopleContainer.children).forEach((card, index) => {
+          card.dataset.index = index + 1;
+          card.querySelector(".person-title span").textContent = index + 1;
+        });
+      }
+
+      function collectData() {
+        const totalPaid = parseMoney(totalPaidInput.value);
+        const shipping = parseMoney(shippingInput.value);
+
+        const people = Array.from(peopleContainer.children).map((card) => {
+          const name = card.querySelector(".person-name").value.trim() || `Pemesan ${card.dataset.index}`;
+          const itemRows = card.querySelectorAll(".item-row");
+          const items = [];
+          let total = 0;
+
+          itemRows.forEach((row) => {
+            const itemName = row.querySelector(".item-name").value.trim() || "Item";
+            const price = parseMoney(row.querySelector(".item-price").value);
+            if (price > 0) {
+              items.push({ name: itemName, price });
+              total += price;
+            }
+          });
+
+          return { name, items, total };
+        });
+
+        return { totalPaid, shipping, people };
+      }
+
+      function showAlert(message) {
+        alertsEl.textContent = message;
+        alertsEl.className = "warning";
+        setTimeout(() => {
+          alertsEl.textContent = "";
+          alertsEl.className = "";
+        }, 3200);
+      }
+
+      function calculate() {
+        const { totalPaid, shipping, people } = collectData();
+        const totalItems = people.reduce((acc, person) => acc + person.total, 0);
+
+        if (totalItems === 0) {
+          summaryEl.innerHTML = '<p class="muted">Masukkan minimal satu item untuk mulai menghitung.</p>';
+          resultsEl.innerHTML = "";
+          return;
+        }
+
+        const discount = totalItems + shipping - totalPaid;
+        const discountLabel = discount >= 0 ? "Diskon" : "Biaya Tambahan";
+        const totalWithShipping = totalItems + shipping;
+
+        summaryEl.innerHTML = `
+        <div class="summary-line"><span>Total Harga Item</span><span>${formatter.format(totalItems)}</span></div>
+        <div class="summary-line"><span>Ongkir</span><span>${formatter.format(shipping)}</span></div>
+        <div class="summary-line"><span>${discountLabel}</span><span>${formatter.format(Math.abs(discount))}</span></div>
+        <div class="highlight"><span>Harga Asli</span><span>${formatter.format(totalWithShipping)}</span></div>
+        <div class="highlight"><span>Harga yang dibayar</span><span>${formatter.format(totalWithShipping - discount)}</span></div>
+      `;
+
+        const rows = people.map((person) => {
+          const ratio = totalItems > 0 ? person.total / (totalItems + shipping) : 0;
+          const percentShare = ratio * 100;
+          const discountShare = discount * ratio;
+          const subtotalAfterDiscount = person.total - discountShare;
+          const percentShippingShare = shipping / (totalItems + shipping);
+          const shippingShare = (totalPaid * percentShippingShare) / people.length;
+          const finalAmount = subtotalAfterDiscount + shippingShare;
+
+          return `
+          <tr>
+            <td>${person.name}</td>
+            <td>${formatter.format(person.total)}</td>
+            <td>${percentShare.toFixed(2)}%</td>
+            <td>${formatter.format(discountShare)}</td>
+            <td>${formatter.format(shippingShare)}</td>
+            <td>${formatter.format(finalAmount)}</td>
+          </tr>
+        `;
+        });
+
+        resultsEl.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Total Item</th>
+              <th>Porsi Diskon</th>
+              <th>Diskon Dialokasikan</th>
+              <th>Ongkir Dialokasikan</th>
+              <th>Bayar Akhir</th>
+            </tr>
+          </thead>
+          <tbody>${rows.join("")}</tbody>
+        </table>
+      `;
+      }
+
+      function normalizeResult(value) {
+        if (!Number.isFinite(value)) {
+          return "0";
+        }
+        const limited = Number.parseFloat(value.toFixed(10));
+        let result = `${limited}`;
+        if (result.includes(".") && !result.includes("e")) {
+          result = result.replace(/\.0+$/, "").replace(/(\.\d*?)0+$/, "$1");
+        }
+        return result;
+      }
+
+      function updateCalculatorDisplay() {
+        calculatorDisplay.textContent = calculatorState.displayValue;
+        if (calculatorState.operator && calculatorState.storedValue != null) {
+          calculatorSecondary.textContent = `${normalizeResult(calculatorState.storedValue)} ${calculatorState.operator}`;
+        } else {
+          calculatorSecondary.textContent = "";
+        }
+      }
+
+      function openCalculator() {
+        if (calculatorBackdrop.classList.contains("active")) {
+          return;
+        }
+        calculatorState.lastFocused = document.activeElement;
+        calculatorBackdrop.classList.add("active");
+        calculatorBackdrop.setAttribute("aria-hidden", "false");
+        updateCalculatorDisplay();
+        calculatorCloseBtn.focus();
+      }
+
+      function closeCalculator() {
+        if (!calculatorBackdrop.classList.contains("active")) {
+          return;
+        }
+        calculatorBackdrop.classList.remove("active");
+        calculatorBackdrop.setAttribute("aria-hidden", "true");
+        const lastFocused = calculatorState.lastFocused;
+        if (lastFocused && typeof lastFocused.focus === "function") {
+          lastFocused.focus();
+        }
+        calculatorState.lastFocused = null;
+      }
+
+      function performCalculation(operator, firstValue, secondValue) {
+        switch (operator) {
+          case "+":
+            return firstValue + secondValue;
+          case "-":
+            return firstValue - secondValue;
+          case "*":
+            return firstValue * secondValue;
+          case "/":
+            return secondValue === 0 ? 0 : firstValue / secondValue;
+          default:
+            return secondValue;
+        }
+      }
+
+      function inputDigit(digit) {
+        if (calculatorState.waitingForSecondValue) {
+          calculatorState.displayValue = digit;
+          calculatorState.waitingForSecondValue = false;
+          return;
+        }
+        calculatorState.displayValue = calculatorState.displayValue === "0" ? digit : calculatorState.displayValue + digit;
+      }
+
+      function inputDecimal() {
+        if (calculatorState.waitingForSecondValue) {
+          calculatorState.displayValue = "0.";
+          calculatorState.waitingForSecondValue = false;
+          return;
+        }
+        if (!calculatorState.displayValue.includes(".")) {
+          calculatorState.displayValue += ".";
+        }
+      }
+
+      function handleOperator(nextOperator) {
+        const inputValue = Number.parseFloat(calculatorState.displayValue);
+        if (calculatorState.operator && calculatorState.waitingForSecondValue) {
+          calculatorState.operator = nextOperator;
+          return;
+        }
+        if (calculatorState.storedValue == null) {
+          calculatorState.storedValue = inputValue;
+        } else if (calculatorState.operator) {
+          const result = performCalculation(calculatorState.operator, calculatorState.storedValue, inputValue);
+          calculatorState.storedValue = result;
+          calculatorState.displayValue = normalizeResult(result);
+        }
+        calculatorState.waitingForSecondValue = true;
+        calculatorState.operator = nextOperator;
+      }
+
+      function handleEqual() {
+        if (!calculatorState.operator) {
+          return;
+        }
+        const inputValue = Number.parseFloat(calculatorState.displayValue);
+        const result = performCalculation(calculatorState.operator, calculatorState.storedValue ?? 0, inputValue);
+        calculatorState.displayValue = normalizeResult(result);
+        calculatorState.storedValue = null;
+        calculatorState.operator = null;
+        calculatorState.waitingForSecondValue = false;
+      }
+
+      function handlePercent() {
+        const current = Number.parseFloat(calculatorState.displayValue);
+        if (Number.isFinite(current)) {
+          calculatorState.displayValue = normalizeResult(current / 100);
+        }
+      }
+
+      function handleSign() {
+        if (calculatorState.displayValue.startsWith("-")) {
+          calculatorState.displayValue = calculatorState.displayValue.slice(1);
+        } else if (calculatorState.displayValue !== "0") {
+          calculatorState.displayValue = `-${calculatorState.displayValue}`;
+        }
+      }
+
+      function handleBackspace() {
+        if (calculatorState.waitingForSecondValue) {
+          return;
+        }
+        const value = calculatorState.displayValue;
+        if (value.length <= 1 || (value.length === 2 && value.startsWith("-"))) {
+          calculatorState.displayValue = "0";
+        } else {
+          calculatorState.displayValue = value.slice(0, -1);
+        }
+      }
+
+      function resetCalculator() {
+        calculatorState.displayValue = "0";
+        calculatorState.storedValue = null;
+        calculatorState.operator = null;
+        calculatorState.waitingForSecondValue = false;
+      }
+
+      calculatorToggle.addEventListener("click", openCalculator);
+      calculatorCloseBtn.addEventListener("click", closeCalculator);
+
+      calculatorBackdrop.addEventListener("click", (event) => {
+        if (event.target === calculatorBackdrop) {
+          closeCalculator();
+        }
+      });
+
+      calculatorButtons.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLElement) || target.tagName !== "BUTTON") {
+          return;
+        }
+        event.preventDefault();
+        const action = target.dataset.action;
+        const value = target.dataset.value;
+
+        switch (action) {
+          case "number":
+            inputDigit(value);
+            break;
+          case "decimal":
+            inputDecimal();
+            break;
+          case "operator":
+            handleOperator(value);
+            break;
+          case "equal":
+            handleEqual();
+            break;
+          case "percent":
+            handlePercent();
+            break;
+          case "sign":
+            handleSign();
+            break;
+          case "backspace":
+            handleBackspace();
+            break;
+          case "clear":
+            resetCalculator();
+            break;
+          default:
+            break;
+        }
+
+        updateCalculatorDisplay();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (!calculatorBackdrop.classList.contains("active")) {
+          return;
+        }
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeCalculator();
+          return;
+        }
+
+        if (event.key === "Backspace") {
+          event.preventDefault();
+          handleBackspace();
+          updateCalculatorDisplay();
+          return;
+        }
+
+        if (event.key >= "0" && event.key <= "9") {
+          event.preventDefault();
+          inputDigit(event.key);
+          updateCalculatorDisplay();
+          return;
+        }
+
+        if (event.key === ".") {
+          event.preventDefault();
+          inputDecimal();
+          updateCalculatorDisplay();
+          return;
+        }
+
+        if (["+", "-", "*", "/"].includes(event.key)) {
+          event.preventDefault();
+          handleOperator(event.key);
+          updateCalculatorDisplay();
+          return;
+        }
+
+        if (event.key === "Enter" || event.key === "=") {
+          event.preventDefault();
+          handleEqual();
+          updateCalculatorDisplay();
+          return;
+        }
+
+        if (event.key === "%") {
+          event.preventDefault();
+          handlePercent();
+          updateCalculatorDisplay();
+        }
+      });
+
+      addPersonBtn.addEventListener("click", () => {
+        addPerson();
+      });
+
+      totalPaidInput.addEventListener("input", calculate);
+      shippingInput.addEventListener("input", calculate);
+
+      addPerson("Pemesan 1");
+      addPerson("Pemesan 2");
+
+      updateCalculatorDisplay();
+    </script>
+  </body>
+</html>
